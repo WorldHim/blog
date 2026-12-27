@@ -1,36 +1,26 @@
 ---
 title: "链接"
+slug: "links"
 links:
   - title: GitHub
-    description: GitHub 是世界上最大的软件开发平台。
-    website: https://github.com
-    image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
-  - title: TypeScript
-    description: TypeScript 是 JavaScript 的一个超集，它可以编译成纯 JavaScript。
-    website: https://www.typescriptlang.org
-    image: ts-logo-128.jpg
+    description: 本站的源码仓库
+    website: https://github.com/WorldHim/blog
+    image: https://cdn.jsdelivr.net/npm/@tabler/icons-png@latest/icons/outline/brand-github.png
+  - title: Cloudflare
+    description: 本站的托管平台
+    website: https://www.cloudflare.com/
+    image: https://cdn.jsdelivr.net/npm/@tabler/icons-png@latest/icons/outline/brand-cloudflare.png
+  - title: Tabler Icons
+    description: 本站使用的图标集
+    website: https://tabler.io/icons
+    image: https://cdn.jsdelivr.net/npm/@tabler/icons-png@latest/icons/outline/brand-tabler.png
+
 menu:
     main: 
         weight: -50
         params:
             icon: link
 comments: false
+license: false
+readingTime: false
 ---
-
-要使用此功能，请在 frontmatter 中添加 `links` 部分。
-
-此页面的 frontmatter：
-
-```yaml
-links:
-  - title: GitHub
-    description: GitHub 是世界上最大的软件开发平台。
-    website: https://github.com
-    image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
-  - title: TypeScript
-    description: TypeScript 是 JavaScript 的一个超集，它可以编译成纯 JavaScript。
-    website: https://www.typescriptlang.org
-    image: ts-logo-128.jpg
-```
-
-`image` 字段支持本地和外部图像。
