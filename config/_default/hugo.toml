@@ -1,7 +1,7 @@
-baseURL                = ""
+baseURL                = "https://blog.worldhim.cc"
 locale                 = "zh"
 theme                  = "hugo-theme-stack"
-title                  = "A blog"
+title                  = "HisWorld"
 # Theme i18n support
 # See i18n folder for available languages
 defaultContentLanguage = "zh"
