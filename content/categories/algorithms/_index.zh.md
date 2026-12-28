@@ -1,5 +1,5 @@
 ---
 title: 算法
-description: "一些 OI 回忆"
+description: "OI 题解与算法笔记"
 slug: "algorithms"
 ---

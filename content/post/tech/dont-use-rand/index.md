@@ -3,7 +3,7 @@ title: "不要使用 rand()：C++ 随机数生成器指南"
 date: 2022-10-01T15:40:47+08:00
 lastmod: 2026-12-28T18:06:10+08:00
 categories:
-  - algorithms
+  - tech
 tags:
   - OI
   - C++
