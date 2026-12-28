@@ -8,13 +8,13 @@ tags:
   - Minecraft
 ---
 
-## 自 2023.6.8 日起，Minecraft Java 1.16.4/1.16.5 版本出现使用离线登录时无法使用多人游戏。
+** 自 2023.6.8 日起，Minecraft Java 1.16.4/1.16.5 版本出现使用离线登录时无法使用多人游戏。**
 
 ![多人游戏已被禁用，请检查你的Microsoft账户设置。](disabled.png)
 
 **具体分析**可见：[Minecraft禁止多人游戏破解 | YLCao's Blog](http://ylcao.top/2023/06/09/Minecraft禁止多人游戏破解/)
 
-### 解决方法
+## 解决方法
 
 - **原版 Minecraft**：**断网启动 Minecraft**
 
