@@ -1,0 +1,18 @@
+.hitokoto {
+    margin: 0;
+    padding: 0;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: var(--body-text-color);
+    overflow-wrap: anywhere;
+
+    .hitokoto-text {
+        margin: 0;
+    }
+
+    .hitokoto-source {
+        margin-top: var(--spacing-xs);
+        font-size: 1.2rem;
+        color: var(--card-text-color-tertiary);
+    }
+}
