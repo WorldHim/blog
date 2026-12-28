@@ -9,9 +9,6 @@ defaultContentLanguage = "zh"
 # This will make .Summary and .WordCount behave correctly
 hasCJKLanguage         = true
 
-[pagination]
-    pagerSize = 3
-
 [permalinks]
     post = "/p/:slugorcontentbasename/"
     page = "/:slugorcontentbasename/"

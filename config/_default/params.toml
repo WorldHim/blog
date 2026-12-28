@@ -3,7 +3,8 @@ rssFullContent = true
 favicon        = "img/favicon.png"
 
 [footer]
-    since = 2020
+    since      = 2026
+    customText = "Made with ❤️ · <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>"
 
 [sidebar]
     emoji    = "✍️"
