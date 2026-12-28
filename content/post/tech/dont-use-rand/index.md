@@ -40,7 +40,7 @@ int main() {
 
 ### 发生了什么？
 
-如果你查阅 [C++ 文档中关于 `rand()` 的说明](https://en.cppreference.com/w/cpp/numeric/random/rand)，会看到它返回“一个介于 `0` 和 `RAND_MAX` 之间的伪随机整数值”。再点开 [`RAND_MAX`](https://en.cppreference.com/w/cpp/numeric/random/RAND_MAX)，你会看到“该值取决于实现。标准保证它至少为 32767”。而在 Codeforces 的机器上，`RAND_MAX` 恰好就是 32767。这也太小了！
+如果你查阅 [C++ 文档中关于 `rand()` 的说明](https://zh.cppreference.com/w/cpp/numeric/random/rand)，会看到它返回“一个介于 `0` 和 `RAND_MAX` 之间的伪随机整数值”。再点开 [`RAND_MAX`](https://zh.cppreference.com/w/cpp/numeric/random/RAND_MAX)，你会看到“该值取决于实现。标准保证它至少为 32767”。而在 Codeforces 的机器上，`RAND_MAX` 恰好就是 32767。这也太小了！
 
 不过问题不止于此；`random_shuffle()` 同样使用了 `rand()`。回想一下，为了进行随机打乱，我们需要[生成最大到数组大小 \(n\) 的随机下标](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle#The_modern_algorithm)。但如果 `rand()` 最大只能到 32767，那么对一个元素数量远大于此的数组调用 `random_shuffle()` 会发生什么？再看一段代码。你预期下面这段代码会输出什么？
 
@@ -83,7 +83,7 @@ int main() {
 
 所以自然，如果 `RAND_MAX` 远小于 \(N\)，这种打乱就会有问题。
 
-不过 `rand()` 本身的质量问题不止是 `RAND_MAX` 太小；它通常实现为一个相对简单的[线性同余生成器](https://en.wikipedia.org/wiki/Linear_congruential_generator)。在 Codeforces 的编译器上，它看起来是这样的：
+不过 `rand()` 本身的质量问题不止是 `RAND_MAX` 太小；它通常实现为一个相对简单的[线性同余方法](https://zh.wikipedia.org/wiki/%E7%B7%9A%E6%80%A7%E5%90%8C%E9%A4%98%E6%96%B9%E6%B3%95)。在 Codeforces 的编译器上，它看起来是这样的：
 
 ```cpp
 static long holdrand = 1L;
@@ -101,11 +101,11 @@ int rand() {
 
 ### 有什么解决方案？
 
-别担心，从 C++11 起，C++ 提供了**好得多**的随机数生成器。你只需要记住使用 `mt19937`，它包含在 `<random>` 头文件中。这是一个基于素数 \(2^{19937}-1\) 的[梅森旋转](https://en.wikipedia.org/wiki/Mersenne_Twister)（Mersenne Twister），而这个数也恰好是它的周期。它的随机数质量比 `rand()` 高得多，速度也快得多（在 Custom Invocation 中用 `mt19937` 生成并累加 \(10^8\) 个数耗时 389 ms，而 `rand()` 需要 1170 ms）。它还会产生 0 到 \(2^{32}-1 = 4294967295\) 之间的完整 32 位无符号输出，而不是最高只有可怜的 32767。
+别担心，从 C++11 起，C++ 提供了**好得多**的随机数生成器。你只需要记住使用 `mt19937`，它包含在 `<random>` 头文件中。它使用一个基于素数 \(2^{19937}-1\) 的[梅森旋转算法](https://zh.wikipedia.org/wiki/%E6%A2%85%E6%A3%AE%E6%97%8B%E8%BD%AC%E7%AE%97%E6%B3%95)（Mersenne Twister），而这个数也恰好是它的周期。它的随机数质量比 `rand()` 高得多，速度也快得多（在 Custom Invocation 中用 `mt19937` 生成并累加 \(10^8\) 个数耗时 389 ms，而 `rand()` 需要 1170 ms）。它还会产生 0 到 \(2^{32}-1 = 4294967295\) 之间的完整 32 位无符号输出，而不是最高只有可怜的 32767。
 
-要替代 `random_shuffle()`，现在可以调用 [`shuffle()`](https://en.cppreference.com/w/cpp/algorithm/shuffle)，并把你的 `mt19937` 作为第三个参数传入；shuffle 算法会使用你提供的生成器进行打乱。
+要替代 `random_shuffle()`，现在可以调用 [`shuffle()`](https://zh.cppreference.com/w/cpp/algorithm/shuffle)，并把你的 `mt19937` 作为第三个参数传入；shuffle 算法会使用你提供的生成器进行打乱。
 
-C++11 还提供了一些很好用的[分布](https://en.cppreference.com/w/cpp/numeric/random)。`uniform_int_distribution` 能给你完全均匀的数，没有取模带来的偏差——也就是说，`rand() % 10000` 更可能给出 0 到 999 之间的数，而不是 9000 到 9999 之间的数，因为 32767 不是 10000 的整数倍。此外还有很多其他有趣的分布，包括 `normal_distribution` 和 `exponential_distribution`。
+C++11 还提供了一些很好用的[分布](https://zh.cppreference.com/w/cpp/numeric/random)。`uniform_int_distribution` 能给你完全均匀的数，没有取模带来的偏差——也就是说，`rand() % 10000` 更可能给出 0 到 999 之间的数，而不是 9000 到 9999 之间的数，因为 32767 不是 10000 的整数倍。此外还有很多其他有趣的分布，包括 `normal_distribution` 和 `exponential_distribution`。
 
 为了让你有更具体的概念，下面是一段使用了上述多种工具的代码。注意，这段代码用高精度时钟为随机数生成器设置种子。这对于避免专门针对你代码的 hack 很重要，因为使用固定种子意味着任何人都能确定你的随机数生成器会输出什么。更多细节参见[《随机化解法如何被 hack，以及如何让你的解法无法被 hack》](https://codeforces.com/blog/entry/61675)。
 
