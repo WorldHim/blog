@@ -1,18 +1,23 @@
 .hitokoto {
-    margin: 0;
-    padding: 0;
+    margin: var(--spacing-md) 0 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-left: 3px solid var(--accent-color);
+    border-radius: var(--tag-border-radius);
+    background: color-mix(in srgb, var(--accent-color) 7%, transparent);
     font-size: 1.3rem;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--body-text-color);
     overflow-wrap: anywhere;
 
     .hitokoto-text {
         margin: 0;
+        font-style: italic;
     }
 
     .hitokoto-source {
         margin-top: var(--spacing-xs);
         font-size: 1.2rem;
         color: var(--card-text-color-tertiary);
+        text-align: right;
     }
 }
