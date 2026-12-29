@@ -38,7 +38,7 @@ int main() {
 
 应该在 500,000 左右，对吧？事实证明这取决于编译器，而在 Codeforces 上它会输出 16382，差得离谱。[自己试试看](https://codeforces.com/contest/1025/customtest)。
 
-### 发生了什么？
+## 发生了什么？
 
 如果你查阅 [C++ 文档中关于 `rand()` 的说明](https://zh.cppreference.com/w/cpp/numeric/random/rand)，会看到它返回“一个介于 `0` 和 `RAND_MAX` 之间的伪随机整数值”。再点开 [`RAND_MAX`](https://zh.cppreference.com/w/cpp/numeric/random/RAND_MAX)，你会看到“该值取决于实现。标准保证它至少为 32767”。而在 Codeforces 的机器上，`RAND_MAX` 恰好就是 32767。这也太小了！
 
@@ -99,7 +99,7 @@ int rand() {
 
 特别地，线性同余生成器（LCG）的低位具有极强的可预测性。第 \(k\) 位（从 \(k=0\) 的最低位开始）的周期至多为 \(2^{k+1}\)（即序列多久重复一次）。所以最低位的周期只有 **2**，次低位周期为 4，依此类推。这就是为什么上面的函数会丢弃最低的 16 位，结果最大也只有 32767。
 
-### 有什么解决方案？
+## 有什么解决方案？
 
 别担心，从 C++11 起，C++ 提供了**好得多**的随机数生成器。你只需要记住使用 `mt19937`，它包含在 `<random>` 头文件中。它使用一个基于素数 \(2^{19937}-1\) 的[梅森旋转算法](https://zh.wikipedia.org/wiki/%E6%A2%85%E6%A3%AE%E6%97%8B%E8%BD%AC%E7%AE%97%E6%B3%95)（Mersenne Twister），而这个数也恰好是它的周期。它的随机数质量比 `rand()` 高得多，速度也快得多（在 Custom Invocation 中用 `mt19937` 生成并累加 \(10^8\) 个数耗时 389 ms，而 `rand()` 需要 1170 ms）。它还会产生 0 到 \(2^{32}-1 = 4294967295\) 之间的完整 32 位无符号输出，而不是最高只有可怜的 32767。
 
@@ -152,7 +152,7 @@ int main() {
 
 两种打乱方式得到的平均距离都几乎正好是 \(10^6\)，正如我们最初预期的那样。
 
-### 更多参考
+## 更多参考
 
 本文部分受到 Stephan T. Lavavej 的演讲《rand() Considered Harmful》的启发：[https://channel9.msdn.com/Events/GoingNative/2013/rand-Considered-Harmful](https://channel9.msdn.com/Events/GoingNative/2013/rand-Considered-Harmful)
 
